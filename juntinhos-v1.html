@@ -449,6 +449,9 @@ const TEMP=['tab','msg','bubble','anim','eat','hist','all','pend','cur','cat'];
 try{const g=JSON.parse(localStorage.getItem('juntinhos'));if(g)Object.assign(S,g)}catch(e){}
 const _draw=draw;
 draw=function(){
+  /* novo dia: os check-ins voltam a zero */
+  const hoje=new Date().toLocaleDateString('sv-SE');
+  if(S.dia!==hoje){S.dia=hoje;S.ck={Paulinho:false,Diana:false};S.done=false}
   _draw();
   try{const c={...S};TEMP.forEach(k=>delete c[k]);localStorage.setItem('juntinhos',JSON.stringify(c))}catch(e){}
 };
